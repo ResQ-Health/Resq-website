@@ -1,0 +1,24 @@
+.hero-picker .pt {
+  min-width: 0;
+  width: 100%;
+}
+
+.hero-picker select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+.hero-picker select.ph {
+  color: var(--text-muted);
+}
+
+.hero-picker:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

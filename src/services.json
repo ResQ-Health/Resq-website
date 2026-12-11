@@ -1,0 +1,883 @@
+{
+  "mri": {
+    "slug": "mri",
+    "name": "MRI scans",
+    "short": "MRI",
+    "art": "mri",
+    "tint": "t-sky",
+    "nav": "Detailed images of organs and soft tissue",
+    "lead": "An MRI uses a strong magnet and radio waves to take detailed pictures of the inside of your body. Choose the scan you need, see what to expect and find a centre that offers it.",
+    "findTitle": "Find an MRI centre",
+    "findBtn": "Find MRI centres",
+    "viewAll": "View all matching MRI centres",
+    "examQ": "What part of the body is being scanned?",
+    "examSub": "Pick the one on your request form, or the closest match. The medical name stays underneath so you can check it against your referral.",
+    "examNote": "A scan name can differ between a request form and this list. Each centre confirms the exact examination before your appointment.",
+    "exams": [
+      {
+        "key": "brain-mri",
+        "label": "Brain / Head",
+        "med": "MRI Brain",
+        "cat": "Brain MRI",
+        "reg": "head",
+        "gx": "brain"
+      },
+      {
+        "key": "spine-mri-cervical",
+        "label": "Neck",
+        "med": "MRI Cervical Spine",
+        "cat": "Spine MRI",
+        "reg": "trunk",
+        "gx": "neck"
+      },
+      {
+        "key": "spine-mri-lumbar",
+        "label": "Lower back",
+        "med": "MRI Lumbar Spine",
+        "cat": "Spine MRI",
+        "reg": "trunk",
+        "gx": "back"
+      },
+      {
+        "key": "msk-mri-knee",
+        "label": "Knee",
+        "med": "MRI Knee",
+        "cat": "Musculoskeletal (MSK) MRI",
+        "reg": "lower-limbs",
+        "gx": "knee"
+      },
+      {
+        "key": "msk-mri-shoulder",
+        "label": "Shoulder",
+        "med": "MRI Shoulder",
+        "cat": "Musculoskeletal (MSK) MRI",
+        "reg": "upper-limbs",
+        "gx": "shoulder"
+      },
+      {
+        "key": "abdomen-mri",
+        "label": "Abdomen",
+        "med": "MRI Abdomen",
+        "cat": "Abdominal MRI",
+        "reg": "trunk",
+        "gx": "abdomen"
+      }
+    ],
+    "facts": [
+      [
+        "How it works",
+        "Magnet and radio waves"
+      ],
+      [
+        "Radiation",
+        "None"
+      ],
+      [
+        "Time in the scanner",
+        "About 15 to 90 minutes"
+      ]
+    ],
+    "centresH": "Find an MRI centre that works for you.",
+    "centresP": "Compare centres offering the MRI you chose, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and goes through a safety checklist with you."
+      ],
+      [
+        "The scan",
+        "You lie on a table that slides into the scanner. You need to stay still. The scanner is loud, so you will be given ear protection."
+      ],
+      [
+        "Afterwards",
+        "Most people go home the same day. The centre prepares your report and will tell you how you receive it."
+      ]
+    ],
+    "learn": [
+      [
+        "What is an MRI?",
+        "Magnetic resonance imaging uses a strong magnetic field and radio waves, not X-rays, to build detailed images of organs, joints and soft tissue."
+      ],
+      [
+        "What can it show?",
+        "It is often used to look at the brain and spinal cord, joints and ligaments, and organs in the abdomen and pelvis. Your doctor decides whether an MRI is the right test for you."
+      ],
+      [
+        "Does an MRI use radiation?",
+        "No. MRI does not use ionising radiation."
+      ],
+      [
+        "What is contrast?",
+        "For some scans, a dye is given through a vein to make certain tissues clearer. Whether you need it depends on the scan your doctor asked for."
+      ],
+      [
+        "How long does it take?",
+        "The time in the scanner is usually between 15 and 90 minutes, depending on the area. Allow extra time to check in and prepare."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "A strong magnet is why preparation matters. The centre screens every patient for safety before a scan.",
+    "prep": [
+      [
+        "Tell the centre about implants and devices",
+        "Pacemakers, cochlear implants, aneurysm clips, metal fragments and some other implants can affect whether a scan is safe."
+      ],
+      [
+        "Remove metal",
+        "You will be asked to take off jewellery, watches, hairpins and anything with metal. Clothes without metal zips or fastenings help."
+      ],
+      [
+        "Pregnancy and kidney health",
+        "Tell the centre if you are or might be pregnant, or if you have kidney problems, especially if contrast is planned."
+      ],
+      [
+        "Feeling anxious or closed in",
+        "Say so when you send your request. The centre can explain the scan and what support it offers."
+      ],
+      [
+        "Follow the centre's instructions",
+        "Some scans need preparation such as not eating beforehand. The centre tells you what applies to yours."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by examination and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The examination, whether contrast is used, and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request. Your doctor's request form helps the centre if you have one."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need a referral for an MRI?",
+        "That depends on the centre. Many ask for a doctor's request form. Check the centre's details before you send a request."
+      ],
+      [
+        "Can I book an MRI for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Is an MRI safe?",
+        "MRI does not use ionising radiation. The centre checks every patient for metal and implants before the scan."
+      ],
+      [
+        "Will I need contrast?",
+        "Only some scans use it. It depends on the scan requested and the centre's own practice."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/mri.jpg",
+    "focus": "38% 50%",
+    "alt": "An MRI scanner and patient table in a bright scan room"
+  },
+  "ct": {
+    "slug": "ct-scan",
+    "name": "CT scans",
+    "short": "CT scan",
+    "art": "ct",
+    "tint": "t-mist",
+    "nav": "Cross-sectional images using X-rays",
+    "lead": "A CT scan combines X-rays taken from many angles to build detailed cross-section images of the inside of your body. See what to expect and find a centre that offers the scan you need.",
+    "findTitle": "Find a CT centre",
+    "findBtn": "Find CT centres",
+    "viewAll": "View all matching CT centres",
+    "examQ": "What part of the body is being scanned?",
+    "examSub": "Pick the one on your request form, or the closest match. The medical name stays underneath.",
+    "examNote": "Each centre confirms the exact examination, including whether contrast is used, before your appointment.",
+    "exams": [
+      {
+        "key": "head-ct",
+        "label": "Head",
+        "med": "CT Head",
+        "cat": "Head CT",
+        "reg": "head",
+        "gx": "head"
+      },
+      {
+        "key": "thoracic-ct",
+        "label": "Chest",
+        "med": "CT Thorax",
+        "cat": "Thoracic CT",
+        "reg": "trunk",
+        "gx": "chest"
+      },
+      {
+        "key": "abdominal-ct",
+        "label": "Abdomen",
+        "med": "CT Abdomen",
+        "cat": "Abdominal CT",
+        "reg": "trunk",
+        "gx": "abdomen"
+      },
+      {
+        "key": "pelvic-ct",
+        "label": "Pelvis",
+        "med": "CT Pelvis",
+        "cat": "Pelvic CT",
+        "reg": "trunk",
+        "gx": "pelvis"
+      }
+    ],
+    "facts": [
+      [
+        "How it works",
+        "X-rays and a computer"
+      ],
+      [
+        "Radiation",
+        "Yes, a small dose"
+      ],
+      [
+        "Time in the scanner",
+        "Usually a few minutes"
+      ]
+    ],
+    "centresH": "Find a CT centre that works for you.",
+    "centresP": "Compare centres offering the CT scan you chose, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and asks about allergies, kidney health and pregnancy."
+      ],
+      [
+        "The scan",
+        "You lie on a table that moves through a ring-shaped scanner. You need to stay still for short periods and may be asked to hold your breath."
+      ],
+      [
+        "Afterwards",
+        "Most people go home the same day. The centre prepares your report and will tell you how you receive it."
+      ]
+    ],
+    "learn": [
+      [
+        "What is a CT scan?",
+        "A CT scan uses X-rays taken from many angles and a computer to make cross-section images of bones, organs and blood vessels."
+      ],
+      [
+        "Does a CT scan use radiation?",
+        "Yes. It uses a small dose of ionising radiation. Your doctor weighs the benefit against it when they ask for a scan."
+      ],
+      [
+        "What is contrast?",
+        "For some scans, a dye is given through a vein or as a drink to make certain areas clearer. Whether you need it depends on the scan requested."
+      ],
+      [
+        "How long does it take?",
+        "The scan itself is usually quick. Allow longer for check-in, preparation and any contrast."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "The centre will tell you what applies to your scan. These are the common points.",
+    "prep": [
+      [
+        "Tell the centre about allergies and kidney health",
+        "This matters most if contrast is planned."
+      ],
+      [
+        "Pregnancy",
+        "Tell the centre if you are or might be pregnant before the scan."
+      ],
+      [
+        "Remove metal",
+        "You may be asked to take off jewellery and anything metal near the area being scanned."
+      ],
+      [
+        "Eating and drinking",
+        "Some scans need you to avoid food or drink beforehand. The centre tells you if yours does."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by examination and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The examination, whether contrast is used, and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request. Your doctor's request form helps the centre if you have one."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need a referral for a CT scan?",
+        "That depends on the centre. Many ask for a doctor's request form. Check the centre's details before you send a request."
+      ],
+      [
+        "Can I book a CT scan for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Will I need contrast?",
+        "Only some scans use it. It depends on the scan requested and the centre's own practice."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/ct.jpg",
+    "focus": "42% 50%",
+    "alt": "A CT scanner and patient table in a hospital scan room"
+  },
+  "us": {
+    "slug": "ultrasound",
+    "name": "Ultrasound",
+    "short": "ultrasound",
+    "art": "us",
+    "tint": "t-blush",
+    "nav": "Imaging using sound waves",
+    "lead": "An ultrasound uses high-frequency sound waves to make live images of organs and tissue. It is used for many everyday checks, including pregnancy scans. Find a centre that offers the one you need.",
+    "findTitle": "Find an ultrasound centre",
+    "findBtn": "Find ultrasound centres",
+    "viewAll": "View all matching ultrasound centres",
+    "examQ": "What is being scanned?",
+    "examSub": "Pick the one on your request form, or the closest match. The medical name stays underneath.",
+    "examNote": "Each centre confirms the exact examination before your appointment.",
+    "exams": [
+      {
+        "key": "abdominal-ultrasound",
+        "label": "Abdomen",
+        "med": "Abdominal ultrasound",
+        "cat": "Abdominal Ultrasound",
+        "reg": "trunk",
+        "gx": "abdomen"
+      },
+      {
+        "key": "pelvic-ultrasound",
+        "label": "Pelvis",
+        "med": "Pelvic ultrasound",
+        "cat": "Pelvic Ultrasound",
+        "reg": "trunk",
+        "gx": "pelvis"
+      },
+      {
+        "key": "obstetric-ultrasound",
+        "label": "Pregnancy",
+        "med": "Obstetric ultrasound",
+        "cat": "Obstetric (Pregnancy) Ultrasound",
+        "reg": "trunk",
+        "gx": "preg"
+      },
+      {
+        "key": "cardiac-ultrasound",
+        "label": "Heart",
+        "med": "Cardiac ultrasound",
+        "cat": "Cardiac Ultrasound",
+        "reg": "trunk",
+        "gx": "heart"
+      }
+    ],
+    "facts": [
+      [
+        "How it works",
+        "Sound waves"
+      ],
+      [
+        "Radiation",
+        "None"
+      ],
+      [
+        "Time",
+        "Often about 15 to 45 minutes"
+      ]
+    ],
+    "centresH": "Find an ultrasound centre that works for you.",
+    "centresP": "Compare centres offering the ultrasound you chose, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and tells you if you need to prepare in a particular way."
+      ],
+      [
+        "The scan",
+        "A trained professional spreads a little gel on your skin and moves a small handheld probe over the area. It is usually painless."
+      ],
+      [
+        "Afterwards",
+        "You can usually carry on with your day. The centre prepares your report and will tell you how you receive it."
+      ]
+    ],
+    "learn": [
+      [
+        "What is an ultrasound?",
+        "An ultrasound sends high-frequency sound waves into the body and turns the echoes into images on a screen."
+      ],
+      [
+        "Does an ultrasound use radiation?",
+        "No. It does not use ionising radiation."
+      ],
+      [
+        "What is it used for?",
+        "Common uses include looking at the abdomen and pelvis, checking a pregnancy and looking at the heart. Your doctor decides which scan you need."
+      ],
+      [
+        "How long does it take?",
+        "Many scans take between 15 and 45 minutes, depending on the area."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "Preparation depends on the scan. The centre will tell you what applies to yours.",
+    "prep": [
+      [
+        "A full bladder",
+        "Some pelvic and pregnancy scans need you to drink water and not pass urine beforehand."
+      ],
+      [
+        "Not eating beforehand",
+        "Some abdominal scans need you to avoid food and drink for several hours."
+      ],
+      [
+        "Comfortable clothing",
+        "Wear something that is easy to adjust so the area can be reached."
+      ],
+      [
+        "Bring your request form",
+        "If you have one, it helps the centre confirm the right scan."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by examination and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The type of scan and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request. Your doctor's request form helps the centre if you have one."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need a referral for an ultrasound?",
+        "That depends on the centre. Many ask for a doctor's request form. Check the centre's details before you send a request."
+      ],
+      [
+        "Can I book an ultrasound for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Will it hurt?",
+        "Ultrasound is usually painless. You may feel light pressure from the probe."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/ultrasound.jpg",
+    "focus": "50% 55%",
+    "alt": "A doctor moving an ultrasound probe over a pregnant patient's abdomen"
+  },
+  "xr": {
+    "slug": "x-ray",
+    "name": "X-rays",
+    "short": "X-ray",
+    "art": "xr",
+    "tint": "t-aqua",
+    "nav": "Images of bones and the chest",
+    "lead": "An X-ray is a quick scan that uses a small amount of radiation to take pictures of bones and some other structures. See what to expect and find a centre that offers it.",
+    "findTitle": "Find an X-ray centre",
+    "findBtn": "Find X-ray centres",
+    "viewAll": "View all matching X-ray centres",
+    "examQ": "What part of the body is being scanned?",
+    "examSub": "Pick the one on your request form, or the closest match.",
+    "examNote": "Each centre confirms the exact examination before your appointment.",
+    "exams": [
+      {
+        "key": "chest-xray",
+        "label": "Chest",
+        "med": "Chest X-ray",
+        "cat": "Chest X-ray",
+        "reg": "trunk",
+        "gx": "chest"
+      },
+      {
+        "key": "spine-xray",
+        "label": "Spine",
+        "med": "Spine X-ray",
+        "cat": "Spine X-ray",
+        "reg": "trunk",
+        "gx": "back"
+      },
+      {
+        "key": "hand-xray",
+        "label": "Hand and wrist",
+        "med": "Hand and wrist X-ray",
+        "cat": "Hand and wrist X-ray",
+        "reg": "upper-limbs",
+        "gx": "hand"
+      },
+      {
+        "key": "knee-xray",
+        "label": "Knee",
+        "med": "Knee X-ray",
+        "cat": "Knee X-ray",
+        "reg": "lower-limbs",
+        "gx": "knee"
+      },
+      {
+        "key": "foot-xray",
+        "label": "Foot and ankle",
+        "med": "Foot and ankle X-ray",
+        "cat": "Foot and ankle X-ray",
+        "reg": "lower-limbs",
+        "gx": "foot"
+      }
+    ],
+    "facts": [
+      [
+        "How it works",
+        "X-rays"
+      ],
+      [
+        "Radiation",
+        "Yes, a small dose"
+      ],
+      [
+        "Time",
+        "Usually a few minutes"
+      ]
+    ],
+    "centresH": "Find an X-ray centre that works for you.",
+    "centresP": "Compare centres offering the X-ray you chose, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and asks if you might be pregnant."
+      ],
+      [
+        "The X-ray",
+        "You stand, sit or lie in a set position while the image is taken. You need to stay still for a moment."
+      ],
+      [
+        "Afterwards",
+        "You can usually go straight back to your day. The centre prepares your report and will tell you how you receive it."
+      ]
+    ],
+    "learn": [
+      [
+        "What is an X-ray?",
+        "An X-ray passes a small amount of radiation through the body to make an image. Dense tissue such as bone shows up clearly."
+      ],
+      [
+        "Is it safe?",
+        "The radiation dose is small. Tell the centre if you are or might be pregnant."
+      ],
+      [
+        "How long does it take?",
+        "Taking the image usually takes only a few minutes."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "Most X-rays need little preparation. The centre will tell you if yours is different.",
+    "prep": [
+      [
+        "Remove metal",
+        "You may be asked to take off jewellery and anything metal near the area being imaged."
+      ],
+      [
+        "Pregnancy",
+        "Tell the centre if you are or might be pregnant before the X-ray."
+      ],
+      [
+        "Bring your request form",
+        "If you have one, it helps the centre confirm the right examination."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by examination and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The examination and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request. Your doctor's request form helps the centre if you have one."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need a referral for an X-ray?",
+        "That depends on the centre. Many ask for a doctor's request form. Check the centre's details before you send a request."
+      ],
+      [
+        "Can I book an X-ray for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/xray.jpg",
+    "focus": "50% 40%",
+    "alt": "A chest X-ray image"
+  },
+  "lab": {
+    "slug": "lab-tests",
+    "name": "Lab tests",
+    "short": "lab test",
+    "art": "lab",
+    "tint": "t-sky",
+    "nav": "Blood, urine and other samples",
+    "lead": "Lab tests look at samples such as blood or urine to help your doctor understand your health. See what to expect and find a centre that offers the test you need.",
+    "findTitle": "Find a lab test",
+    "findBtn": "Find lab tests",
+    "viewAll": "View all matching lab tests",
+    "examQ": "What kind of sample is needed?",
+    "examSub": "Your request form says which test you need. Pick the sample type to start.",
+    "examNote": "Each centre confirms the exact tests it offers and any preparation before your appointment.",
+    "exams": [
+      {
+        "key": "blood-tests",
+        "label": "Blood",
+        "med": "Blood tests",
+        "cat": "Blood tests",
+        "reg": "",
+        "gx": "drop"
+      },
+      {
+        "key": "urine-tests",
+        "label": "Urine",
+        "med": "Urine tests",
+        "cat": "Urine tests",
+        "reg": "",
+        "gx": "cup"
+      },
+      {
+        "key": "other-samples",
+        "label": "Other samples",
+        "med": "Other samples",
+        "cat": "Other samples",
+        "reg": "",
+        "gx": "tube"
+      }
+    ],
+    "facts": [
+      [
+        "How it works",
+        "A sample is collected and tested"
+      ],
+      [
+        "Time at the centre",
+        "Often a short visit"
+      ],
+      [
+        "Results",
+        "Timing varies by test"
+      ]
+    ],
+    "centresH": "Find a lab test that works for you.",
+    "centresP": "Compare centres offering the test you chose, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and the tests on your request."
+      ],
+      [
+        "Sample collection",
+        "A trained professional collects your sample. For a blood test this is a small needle in your arm. For urine you give a sample in a container."
+      ],
+      [
+        "Afterwards",
+        "The sample goes to the laboratory. The centre will tell you when and how you receive your results."
+      ]
+    ],
+    "learn": [
+      [
+        "What do lab tests show?",
+        "They measure things in a sample, such as blood cells or chemicals in urine. Your doctor uses the results alongside other information."
+      ],
+      [
+        "How long do results take?",
+        "It depends on the test. The centre will tell you when to expect yours."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "Preparation depends on the test. Your request form or the centre will tell you what applies.",
+    "prep": [
+      [
+        "Fasting",
+        "Some blood tests need you to avoid food and drink for several hours first. Check your instructions."
+      ],
+      [
+        "Medicines",
+        "Ask your doctor before changing any medicine for a test."
+      ],
+      [
+        "Bring your request form",
+        "If you have one, it helps the centre confirm the right tests."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by test and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The tests requested and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request. Your doctor's request form helps the centre if you have one."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need a request form for a lab test?",
+        "That depends on the centre and the test. Check the centre's details before you send a request."
+      ],
+      [
+        "Can I book a lab test for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/lab.jpg",
+    "focus": "50% 30%",
+    "alt": "A laboratory scientist holding up a sample"
+  },
+  "hs": {
+    "slug": "health-screenings",
+    "name": "Health screenings",
+    "short": "health screening",
+    "art": "hs",
+    "tint": "t-blush",
+    "nav": "Check-ups offered by participating centres",
+    "lead": "Health screenings are check-ups that look for signs of a problem, often before you have symptoms. Which screenings you can book depends on the centre.",
+    "findTitle": "Find a health screening",
+    "findBtn": "Find screenings",
+    "viewAll": "View all matching screenings",
+    "examQ": "",
+    "examSub": "",
+    "examNote": "",
+    "exams": [],
+    "facts": [
+      [
+        "What it is",
+        "A planned check-up"
+      ],
+      [
+        "Availability",
+        "Depends on the centre"
+      ],
+      [
+        "Booking",
+        "Request, then centre approval"
+      ]
+    ],
+    "centresH": "Find a screening that works for you.",
+    "centresP": "Compare centres offering health screenings, see where they are and what they list, then pick where to send your request.",
+    "learnLead": "Short answers to what most people want to know before they book.",
+    "steps": [
+      [
+        "Arrive and check in",
+        "The centre confirms your details and what is included in your screening."
+      ],
+      [
+        "The screening",
+        "The centre carries out the checks listed for your screening."
+      ],
+      [
+        "Afterwards",
+        "The centre will tell you how and when you receive your results."
+      ]
+    ],
+    "learn": [
+      [
+        "What is a health screening?",
+        "A screening is a set of checks that looks for signs of a health problem. What is included depends on the centre and the package."
+      ],
+      [
+        "Is a screening the same as a diagnosis?",
+        "No. A screening can show that you need further tests. Your doctor helps you understand the results."
+      ]
+    ],
+    "prepH": "Before your appointment",
+    "prepLead": "The centre will tell you what applies to your screening.",
+    "prep": [
+      [
+        "Check what is included",
+        "Read the centre's listing so you know which checks are part of your screening."
+      ],
+      [
+        "Fasting",
+        "Some checks need you to avoid food and drink beforehand. The centre tells you if yours does."
+      ],
+      [
+        "Bring your request form",
+        "If you have one, it helps the centre confirm what you need."
+      ]
+    ],
+    "priceH": "Pricing and what to expect",
+    "priceLead": "Prices differ by screening and by centre. You see a centre's listed price before you send a request.",
+    "price": [
+      [
+        "What affects the price",
+        "The checks included and the centre you choose."
+      ],
+      [
+        "What you need to book",
+        "No account is needed to search or send a request."
+      ],
+      [
+        "What happens after you send a request",
+        "The centre reviews it. A request is not a confirmed appointment until the centre approves it, and we tell you when it does."
+      ]
+    ],
+    "faqs": [
+      [
+        "Which screenings can I book?",
+        "That depends on what each centre lists. Search to see what is available."
+      ],
+      [
+        "Can I book a screening for a loved one?",
+        "Yes. Add the patient's details when you send the request."
+      ],
+      [
+        "Is a request the same as an appointment?",
+        "No. The centre reviews your request first. We tell you once it is approved."
+      ]
+    ],
+    "img": "/assets/img/screening.jpg",
+    "focus": "40% 30%",
+    "alt": "A doctor talking with a patient in a consulting room"
+  }
+}

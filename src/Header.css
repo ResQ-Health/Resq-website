@@ -1,0 +1,15 @@
+.nav.react-nav {
+  --nav-h: 64px;
+  container: page / inline-size;
+}
+
+.react-nav .mg-c,
+.react-nav .ddi {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .nav.react-nav {
+    --nav-h: 72px;
+  }
+}

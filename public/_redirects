@@ -1,0 +1,7 @@
+# Keep older marketplace links working with the ResQ Client finder.
+/marketplace   https://resq-client.vercel.app/search   302
+/services   /#services   301
+/index.html   /   301
+/sign-up            /sign-in            301
+/sign-up/clinician  /sign-in/clinician  301
+/sign-up/provider   /sign-in/provider   301
