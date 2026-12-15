@@ -923,8 +923,8 @@ export function startClientAuth(
           : 'We sent a 6-digit code to ',
       codeTail:
         f?.purpose === 'reset'
-          ? `, we sent it a 6-digit code ${isEmailFlow ? 'by email' : 'by WhatsApp'}. It is valid for 10 minutes.`
-          : ` ${isEmailFlow ? 'by email' : 'by WhatsApp'}. It is valid for 10 minutes.`,
+          ? `, we sent it a 6-digit code ${isEmailFlow ? 'by email' : 'by SMS'}. It is valid for 10 minutes.`
+          : ` ${isEmailFlow ? 'by email' : 'by SMS'}. It is valid for 10 minutes.`,
       secondLede: '',
       waiting: wait > 0,
       waitText: `You can send a new code in ${fmtClock(wait)}`,

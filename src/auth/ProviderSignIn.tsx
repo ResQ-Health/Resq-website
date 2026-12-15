@@ -72,7 +72,7 @@ export function ProviderSignIn({ view }: { view: AuthView }) {
     <ul>
     <li>It can take a minute to arrive.</li>{Boolean(view.isEmailFlow) && (<>
     <li>Check your inbox and your spam folder.</li></>)}{Boolean(view.notEmailFlow) && (<>
-    <li>Check both SMS and WhatsApp.</li></>)}<li>Check the details, or <button type="button" className="linkbtn" onClick={view.change}>{view.changeLabel}</button>.</li>{Boolean(view.showAlt) && (<>
+    <li>Check your SMS messages.</li></>)}<li>Check the details, or <button type="button" className="linkbtn" onClick={view.change}>{view.changeLabel}</button>.</li>{Boolean(view.showAlt) && (<>
     <li><button type="button" className="linkbtn" onClick={view.goPassword}>Try another way to sign in</button>
     </li></>)}</ul>
     </details>

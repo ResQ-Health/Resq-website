@@ -32,7 +32,7 @@ type Screen =
   | 'notice';
 
 interface FlowState {
-  kind: 'email';
+  kind: 'email' | 'phone';
   dest: string;
   display: string;
   purpose: 'auth' | 'reset' | 'verify-unverified-login';
@@ -191,14 +191,45 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     e.preventDefault();
     if (state.busy) return;
     const check = validatePhone(val('cc') || '+234', val('phone'));
-    if (check.err) {
-      fail({ phone: check.err });
+    if (check.err || !check.dest || !check.display) {
+      fail({ phone: check.err || 'Enter your phone number.' });
       return;
     }
-    fail(
-      { phone: 'Phone code sign-in is not enabled yet. Please use Continue with email, Google, or Sign in with a password.' },
-      'Use your email address or Google account to sign in to RefByResQ.'
-    );
+
+    setState({ busy: 'phone' });
+    try {
+      const { status, ok, data } = await apiPost<{ resendAt?: number; until?: number }>(
+        '/auth/phone-otp/send',
+        { phoneNumber: check.dest, purpose: 'auth' }
+      );
+      if (status === 403) {
+        go('notice', { notice: { kind: 'forbidden', message: data.message } });
+        return;
+      }
+      if (status === 429 && data.error === 'locked') {
+        go('notice', { notice: { kind: 'locked', until: data.until } });
+        return;
+      }
+      if (!ok) {
+        fail({ phone: data.message || 'Could not send verification code.' });
+        return;
+      }
+
+      go('code', {
+        flow: {
+          kind: 'phone',
+          dest: check.dest,
+          display: check.display,
+          purpose: 'auth',
+          resendAt: data.resendAt || Date.now() + 30_000,
+          resends: 0,
+        },
+        notice: null,
+        remember: false,
+      });
+    } catch {
+      fail({ phone: 'Unable to reach the server. Please check your connection and try again.' });
+    }
   }
 
   async function onEmail(e: FormEvent) {
@@ -261,11 +292,17 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     setState({ busy: 'code' });
     try {
       const endpoint =
-        flow.purpose === 'verify-unverified-login' ? '/auth/verify-code' : '/auth/email-otp/verify';
+        flow.purpose === 'verify-unverified-login'
+          ? '/auth/verify-code'
+          : flow.kind === 'phone'
+            ? '/auth/phone-otp/verify'
+            : '/auth/email-otp/verify';
       const payload =
         flow.purpose === 'verify-unverified-login'
           ? { email: flow.dest, code: raw }
-          : { email: flow.dest, code: raw, purpose: flow.purpose };
+          : flow.kind === 'phone'
+            ? { phoneNumber: flow.dest, code: raw, purpose: flow.purpose }
+            : { email: flow.dest, code: raw, purpose: flow.purpose };
 
       const { status, ok, data } = await apiPost<{
         token?: string;
@@ -339,8 +376,10 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     try {
       const purpose = flow.purpose === 'reset' ? 'reset' : 'auth';
       const { status, ok, data } = await apiPost<{ resendAt?: number; until?: number }>(
-        '/auth/resend-code',
-        { email: flow.dest, purpose }
+        flow.kind === 'phone' ? '/auth/phone-otp/send' : '/auth/resend-code',
+        flow.kind === 'phone'
+          ? { phoneNumber: flow.dest, purpose, isResend: true }
+          : { email: flow.dest, purpose }
       );
       if (status === 429) {
         if (data.error === 'locked') {
@@ -393,17 +432,32 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     const rawIdent = val('ident').trim();
     const pw = val('pw');
     const err: Record<string, string> = {};
-    if (!rawIdent) err.ident = 'Enter the email address on your clinician account.';
+    if (!rawIdent) err.ident = 'Enter your phone number or email.';
     if (!pw) err.pw = 'Enter your password.';
     if (Object.keys(err).length) {
       fail(err);
       return;
     }
 
-    const emailCheck = validateEmail(rawIdent);
-    if (emailCheck.err || !emailCheck.value || !emailCheck.display) {
-      fail({ ident: emailCheck.err || 'Enter the email address on your clinician account.' });
-      return;
+    let identifier = rawIdent;
+    let displayIdent = rawIdent;
+    const isEmail = rawIdent.includes('@');
+    if (isEmail) {
+      const emailCheck = validateEmail(rawIdent);
+      if (emailCheck.err || !emailCheck.value || !emailCheck.display) {
+        fail({ ident: emailCheck.err || 'Enter a valid email address.' });
+        return;
+      }
+      identifier = emailCheck.value;
+      displayIdent = emailCheck.display;
+    } else {
+      const ph = validatePhone(inferDial(rawIdent), rawIdent);
+      if (ph.err || !ph.dest) {
+        fail({ ident: ph.err || 'Enter a valid phone number.' });
+        return;
+      }
+      identifier = ph.dest;
+      displayIdent = ph.display || ph.dest;
     }
 
     setState({ busy: 'pw' });
@@ -413,7 +467,7 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
         token?: string;
         left?: number;
         until?: number;
-      }>('/auth/login', { email: emailCheck.value, password: pw });
+      }>('/auth/login', isEmail ? { email: identifier, identifier, password: pw } : { identifier, password: pw });
 
       if (status === 403) {
         go('notice', { notice: { kind: 'forbidden', message: data.message } });
@@ -430,16 +484,16 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
           typeof data.left === 'number' && data.left <= 2
             ? `You have ${data.left} ${data.left === 1 ? 'try' : 'tries'} left before we pause password sign-in.`
             : '';
-        fail({ pw: data.message || 'That email or password is not right.' }, warningBanner);
+        fail({ pw: data.message || 'That phone number, email or password is not right.' }, warningBanner);
         return;
       }
 
-      if (data.requiresVerification) {
+      if (data.requiresVerification && isEmail) {
         go('code', {
           flow: {
             kind: 'email',
-            dest: emailCheck.value,
-            display: emailCheck.display,
+            dest: identifier,
+            display: displayIdent,
             purpose: 'verify-unverified-login',
             resendAt: Date.now() + 30_000,
             resends: 0,
@@ -465,17 +519,31 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     e.preventDefault();
     if (state.busy) return;
     const rawIdent = val('ident').trim();
-    if (!rawIdent) return fail({ ident: 'Enter your email address.' });
-    const check = validateEmail(rawIdent);
-    if (check.err || !check.value || !check.display) {
-      return fail({ ident: check.err || 'Enter the email address on your account.' });
+    if (!rawIdent) return fail({ ident: 'Enter your phone number or email.' });
+
+    const isEmail = rawIdent.includes('@');
+    let nextFlow: { kind: 'email' | 'phone'; dest: string; display: string } | null = null;
+    if (isEmail) {
+      const check = validateEmail(rawIdent);
+      if (check.err || !check.value || !check.display) {
+        return fail({ ident: check.err || 'Enter the email address on your account.' });
+      }
+      nextFlow = { kind: 'email', dest: check.value, display: check.display };
+    } else {
+      const ph = validatePhone(inferDial(rawIdent), rawIdent);
+      if (ph.err || !ph.dest || !ph.display) {
+        return fail({ ident: ph.err || 'Enter a valid phone number.' });
+      }
+      nextFlow = { kind: 'phone', dest: ph.dest, display: ph.display };
     }
 
     setState({ busy: 'forgot' });
     try {
       const { status, ok, data } = await apiPost<{ resendAt?: number; until?: number }>(
-        '/auth/email-otp/send',
-        { email: check.value, purpose: 'reset' }
+        nextFlow.kind === 'phone' ? '/auth/phone-otp/send' : '/auth/email-otp/send',
+        nextFlow.kind === 'phone'
+          ? { phoneNumber: nextFlow.dest, purpose: 'reset' }
+          : { email: nextFlow.dest, purpose: 'reset' }
       );
       if (status === 403) {
         go('notice', { notice: { kind: 'forbidden', message: data.message } });
@@ -492,9 +560,9 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
 
       go('code', {
         flow: {
-          kind: 'email',
-          dest: check.value,
-          display: check.display,
+          kind: nextFlow.kind,
+          dest: nextFlow.dest,
+          display: nextFlow.display,
           purpose: 'reset',
           resendAt: data.resendAt || Date.now() + 30_000,
           resends: 0,
@@ -557,12 +625,30 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     const ln = validateName(val('ln'), 'your last name');
     if (ln.err) err.ln = ln.err;
 
-    let phoneNumber = '';
-    const rawPhone = val('sphone').trim();
-    if (rawPhone) {
-      const pr = validatePhone(inferDial(rawPhone), rawPhone);
-      if (pr.err) err.sphone = pr.err;
-      else if (pr.dest) phoneNumber = pr.dest;
+    let email = flow.kind === 'email' ? flow.dest : '';
+    if (flow.kind === 'phone') {
+      const rawEmail = val('semail').trim();
+      if (!rawEmail) {
+        err.semail = 'Enter your email address.';
+      } else {
+        const em = validateEmail(rawEmail);
+        if (em.err) {
+          err.semail = em.err;
+          if (em.fix) setState({ fix: em.fix });
+        } else if (em.value) {
+          email = em.value;
+        }
+      }
+    }
+
+    let phoneNumber = flow.kind === 'phone' ? flow.dest : '';
+    if (flow.kind === 'email') {
+      const rawPhone = val('sphone').trim();
+      if (rawPhone) {
+        const pr = validatePhone(inferDial(rawPhone), rawPhone);
+        if (pr.err) err.sphone = pr.err;
+        else if (pr.dest) phoneNumber = pr.dest;
+      }
     }
 
     const lic = val('lic').trim().toUpperCase();
@@ -592,6 +678,7 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
         setupToken: flow.setupToken,
         firstName: fn.value,
         lastName: ln.value,
+        email,
         phoneNumber,
         licenseNumber: lic,
         issuingBody: body,
@@ -599,6 +686,14 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
 
       if (status === 401 || data.error === 'regexpired') {
         go('notice', { notice: { kind: 'regexpired' } });
+        return;
+      }
+      if (data.error === 'emailTaken') {
+        fail({ semail: data.message || 'That email address is already on another account.' });
+        return;
+      }
+      if (data.error === 'phoneTaken') {
+        fail({ sphone: data.message || 'That phone number is already on another account.' });
         return;
       }
       if (status === 403) {
@@ -659,9 +754,9 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     if (n.kind === 'regexpired') {
       return {
         title: 'Your verification timed out',
-        body: 'For your security we ask you to verify your email again. It only takes a moment.',
+        body: 'For your security we ask you to verify again. It only takes a moment.',
         p: 'Start again',
-        pa: () => go('email', { flow: null, notice: null }),
+        pa: () => go('entry', { flow: null, notice: null }),
         pd: false,
         s: '',
         sa: () => {},
@@ -704,6 +799,7 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
       fieldProps[`cl_${key}`] = clear(key);
     }
 
+    const isEmailFlow = f?.kind !== 'phone';
     const view: AuthView = {
       ...fieldProps,
       notApp: true,
@@ -820,6 +916,7 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
       goSecond: () => {},
       change: () => {
         if (f?.purpose === 'reset') go('forgot');
+        else if (f?.kind === 'phone') go('entry');
         else go('email');
       },
 
@@ -842,31 +939,31 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
       },
 
       dest: f?.display || '',
-      isEmailFlow: true,
-      notEmailFlow: false,
+      isEmailFlow,
+      notEmailFlow: !isEmailFlow,
       codeLede:
         f?.purpose === 'reset'
           ? 'If there is a ResQ clinician account for '
           : 'We sent a 6-digit code to ',
       codeTail:
         f?.purpose === 'reset'
-          ? ', we sent it a 6-digit code by email. It is valid for 10 minutes.'
-          : ' by email. It is valid for 10 minutes.',
+          ? `, we sent it a 6-digit code ${isEmailFlow ? 'by email' : 'by SMS'}. It is valid for 10 minutes.`
+          : ` ${isEmailFlow ? 'by email' : 'by SMS'}. It is valid for 10 minutes.`,
       secondLede: '',
       waiting: wait > 0,
       waitText: `You can send a new code in ${fmtClock(wait)}`,
       canResend: wait <= 0 && (f?.resends ?? 0) < 3,
       noMore: wait <= 0 && (f?.resends ?? 0) >= 3,
       showAlt: f?.purpose === 'auth',
-      changeLabel: 'Change email address',
+      changeLabel: isEmailFlow ? 'Change email address' : 'Change number',
 
-      setupPhoneKind: false,
-      setupEmailKind: true,
+      setupPhoneKind: f?.kind === 'phone',
+      setupEmailKind: f?.kind !== 'phone',
       setupGoogle: false,
-      lockedPhone: '',
-      lockedEmail: f?.dest || '',
-      emailLocked: true,
-      emailOpen: false,
+      lockedPhone: f?.kind === 'phone' ? f.dest : '',
+      lockedEmail: f?.kind !== 'phone' ? (f?.dest || '') : '',
+      emailLocked: f?.kind !== 'phone',
+      emailOpen: f?.kind === 'phone',
 
       nTitle: notice.title,
       nBody: notice.body,

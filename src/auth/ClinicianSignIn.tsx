@@ -72,7 +72,7 @@ export function ClinicianSignIn({ view }: { view: AuthView }) {
     <ul>
     <li>It can take a minute to arrive.</li>{Boolean(view.isEmailFlow) && (<>
     <li>Check your inbox and your spam folder.</li></>)}{Boolean(view.notEmailFlow) && (<>
-    <li>Check both SMS and WhatsApp.</li></>)}<li>Check the details, or <button type="button" className="linkbtn" onClick={view.change}>{view.changeLabel}</button>.</li>{Boolean(view.showAlt) && (<>
+    <li>Check your SMS messages.</li></>)}<li>Check the details, or <button type="button" className="linkbtn" onClick={view.change}>{view.changeLabel}</button>.</li>{Boolean(view.showAlt) && (<>
     <li><button type="button" className="linkbtn" onClick={view.goPassword}>Try another way to sign in</button>
     </li></>)}</ul>
     </details>
@@ -150,7 +150,7 @@ export function ClinicianSignIn({ view }: { view: AuthView }) {
     <div className="err" role="alert">{view.er_sphone}</div></>)}<div className="hint">We will not verify this now.</div>
     </div></>)}
     {Boolean(view.emailOpen) && (<>
-    <div className={`field ${view.fc_semail} `}><label htmlFor="semail">Email address <span className="opt">(optional)</span></label><input id="semail" name="semail" type="email" placeholder="you@example.com" autoComplete="email" onInput={view.cl_semail}  />{Boolean(view.fc_semail) && (<>
+    <div className={`field ${view.fc_semail} `}><label htmlFor="semail">Email address</label><input id="semail" name="semail" type="email" placeholder="you@example.com" autoComplete="email" onInput={view.cl_semail}  />{Boolean(view.fc_semail) && (<>
     <div className="err" role="alert">{view.er_semail}</div></>)}</div>{Boolean(view.hasFix) && (<><p className="fixrow" style={{ marginTop: "-10px" }}><button type="button" className="linkbtn" onClick={view.useFix}>Use {view.fix}</button></p></>)}</>)}
     {Boolean(view.emailLocked) && (<>
     <div className="field"><label htmlFor="le">Email address</label>
