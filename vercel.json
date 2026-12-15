@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/api/clinician/(.*)",
+      "destination": "https://ref.resqhealth.africa/api/$1"
+    },
+    {
+      "source": "/api/client/(.*)",
+      "destination": "https://resq-client.vercel.app/api/$1"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/sign-up",
+      "destination": "/sign-in",
+      "permanent": true
+    },
+    {
+      "source": "/sign-up/clinician",
+      "destination": "/sign-in/clinician",
+      "permanent": true
+    },
+    {
+      "source": "/sign-up/provider",
+      "destination": "/sign-in/provider",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace",
+      "destination": "https://resq-client.vercel.app/search",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/sign-in(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

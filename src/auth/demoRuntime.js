@@ -54,6 +54,12 @@ export function startDemoAuth(ROLE, onRender) {
   function maskEmail(e) { var a = e.split('@'); return a[0].charAt(0) + '•••@' + a[1]; }
   /* ---- phone and email ---- */
   var CTRY = { '+233': { n: 'Ghanaian', len: 9 }, '+27': { n: 'South African', len: 9 }, '+44': { n: 'UK', len: 10 } };
+  function inferDial(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    var codes = ['+234', '+233', '+27', '+44'];
+    for (var i = 0; i < codes.length; i++) if (s.indexOf(codes[i]) === 0) return codes[i];
+    return '+234';
+  }
   function phoneNorm(dial, raw) {
     var s = String(raw == null ? '' : raw).trim();
     if (!s) return { err: 'Enter your phone number.' };
@@ -339,7 +345,7 @@ export function startDemoAuth(ROLE, onRender) {
       if (Object.keys(err).length) return this.fail(err);
       var acct = null, key = id.toLowerCase();
       if (id.indexOf('@') > 0) { var em = emailNorm(id); if (em.ok) acct = findEmail(em.value); key = em.value || key; }
-      else { var ph = phoneNorm('+234', id); if (ph.ok) { acct = findPhone(ph.dest); key = ph.dest; } }
+      else { var ph = phoneNorm(inferDial(id), id); if (ph.ok) { acct = findPhone(ph.dest); key = ph.dest; } }
       this.setState({ busy: 'pw' });
       this.later(() => {
         var r = passwordCheck(acct, pw, key);
@@ -353,7 +359,7 @@ export function startDemoAuth(ROLE, onRender) {
       var id = val('ident').trim(); if (!id) return this.fail({ ident: 'Enter your phone number or email.' });
       var flow;
       if (id.indexOf('@') > 0) { var em = emailNorm(id); if (em.err) return this.fail({ ident: em.err }); flow = { kind: 'email', dest: em.value, display: em.display, purpose: 'reset' }; }
-      else { var ph = phoneNorm('+234', id); if (ph.err) return this.fail({ ident: ph.err }); flow = { kind: 'phone', dest: ph.dest, display: ph.display, purpose: 'reset' }; }
+      else { var ph = phoneNorm(inferDial(id), id); if (ph.err) return this.fail({ ident: ph.err }); flow = { kind: 'phone', dest: ph.dest, display: ph.display, purpose: 'reset' }; }
       this.setState({ busy: 'forgot' }); this.later(() => this.sendFirst(flow));
     }
     onPwInput() { return () => { var p = val('pw'), p2 = val('pw2'), a = this.state.flow && this.state.flow.accountId ? findId(this.state.flow.accountId) : null; this.setState({ pwOk: { len: p.length >= 8, match: !!p && p === p2, rule: p.length >= 8 ? passwordRule(p, a) : '' }, err: {}, banner: '' }); }; }
@@ -413,7 +419,7 @@ export function startDemoAuth(ROLE, onRender) {
       if (ROLE === 'provider') {
         var o = nameCheck(val('org'), 'your organisation name', 2, 80); if (o.err) err.org = o.err; else v.org = o.value;
         var ad = val('addr').replace(/\s+/g, ' ').trim(); if (!ad) err.addr = 'Enter the address.'; else if (ad.length < 8) err.addr = 'That address looks too short. Add the street and area.'; else if (ad.length > 160) err.addr = 'That address is too long.';
-        var wp = phoneNorm('+234', val('wphone')); if (wp.err) err.wphone = wp.err; else v.phone = wp.dest;
+        var wp = phoneNorm(inferDial(val('wphone')), val('wphone')); if (wp.err) err.wphone = wp.err; else v.phone = wp.dest;
         var we = emailNorm(val('wemail')); if (we.err) { err.wemail = we.err; } else v.email = we.value;
         v.org_info = { address: ad };
       } else {
@@ -422,7 +428,7 @@ export function startDemoAuth(ROLE, onRender) {
         var em = val('semail').trim();
         if (!isEmailKind && em) { var r = emailNorm(em); if (r.err) { err.semail = r.err; if (r.fix) this.setState({ fix: r.fix }); } else v.email = r.value; }
         if (g.kind === 'google') v.email = g.email;
-        if (isEmailKind || g.kind === 'google') { var sp = val('sphone').trim(); if (sp) { var pr = phoneNorm('+234', sp); if (pr.err) err.sphone = pr.err; else v.phone = pr.dest; } }
+        if (isEmailKind || g.kind === 'google') { var sp = val('sphone').trim(); if (sp) { var pr = phoneNorm(inferDial(sp), sp); if (pr.err) err.sphone = pr.err; else v.phone = pr.dest; } }
         if (ROLE === 'doctor') {
           var ln2 = val('lic').trim().toUpperCase(), bd = val('body').replace(/\s+/g, ' ').trim();
           if (ln2 && !/^[A-Z0-9][A-Z0-9\/\- ]{3,23}$/.test(ln2)) err.lic = 'Use 4 to 24 letters, numbers, dashes or slashes.';

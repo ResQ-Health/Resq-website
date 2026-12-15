@@ -18,7 +18,32 @@ const serveHandoffPages: Connect.NextHandleFunction = (request, _response, next)
   next();
 };
 
+const devClinicianApiTarget =
+  process.env.VITE_DEV_CLINICIAN_API_TARGET ||
+  process.env.VITE_DEV_API_TARGET ||
+  'https://ref.resqhealth.africa';
+
+const devClientApiTarget =
+  process.env.VITE_DEV_CLIENT_API_TARGET ||
+  'https://resq-client.vercel.app';
+
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api/clinician': {
+        target: devClinicianApiTarget,
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/api\/clinician/, '/api'),
+      },
+      '/api/client': {
+        target: devClientApiTarget,
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/api\/client/, '/api'),
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: [

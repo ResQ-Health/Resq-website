@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { ClinicianSignIn } from './ClinicianSignIn';
 import { PatientSignIn } from './PatientSignIn';
 import { ProviderSignIn } from './ProviderSignIn';
-import { startDemoAuth } from './demoRuntime';
-import type { AuthRole } from './view';
+import { startClientAuth } from './clientApiRuntime';
+import { startClinicianAuth } from './clinicianApiRuntime';
+import type { AuthRole, AuthView } from './view';
 
 const routes = {
   '/sign-in': { role: 'patient', Page: PatientSignIn },
@@ -19,10 +20,14 @@ const container = document.getElementById('root');
 if (config && container) {
   const { role, Page } = config;
   const root = createRoot(container);
-  const dispose = startDemoAuth(role, (view) => {
-    // Focus and field prefills run immediately after the demo's render callback.
+  const renderView = (view: AuthView) => {
+    // Focus and field prefills run immediately after the runtime's render callback.
     flushSync(() => root.render(<Page view={view} />));
-  });
+  };
+  const dispose =
+    role === 'doctor'
+      ? startClinicianAuth(renderView)
+      : startClientAuth(role, renderView);
   import.meta.hot?.dispose(() => {
     dispose();
     root.unmount();
