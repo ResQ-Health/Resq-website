@@ -42,6 +42,11 @@ export default defineConfig({
         secure: true,
         rewrite: (path) => path.replace(/^\/api\/client/, '/api'),
       },
+      '/api/v1': {
+        target: devClientApiTarget,
+        changeOrigin: true,
+        secure: true,
+      },
     },
   },
   build: {

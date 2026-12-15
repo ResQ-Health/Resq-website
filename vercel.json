@@ -10,9 +10,18 @@
     {
       "source": "/api/client/(.*)",
       "destination": "https://resq-client.vercel.app/api/$1"
+    },
+    {
+      "source": "/api/v1/(.*)",
+      "destination": "https://resq-client.vercel.app/api/v1/$1"
     }
   ],
   "redirects": [
+    {
+      "source": "/login",
+      "destination": "/sign-in",
+      "permanent": false
+    },
     {
       "source": "/sign-up",
       "destination": "/sign-in",
