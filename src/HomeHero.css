@@ -22,3 +22,9 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+.finder .finder-error {
+  margin-top: 6px;
+  color: #b42318;
+  font-size: 13px;
+}

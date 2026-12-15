@@ -1,6 +1,9 @@
-import { Fragment, useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type FormEvent } from "react";
 
-const searchUrl = "https://resq-client.vercel.app/search";
+const clientOrigin = import.meta.env.VITE_RESQ_CLIENT_URL?.trim()
+  || (import.meta.env.DEV ? "http://localhost:5174" : "https://resq-client.vercel.app");
+const searchUrl = new URL("/search", clientOrigin).href;
+const currentLocationLabel = "My current location";
 const services = [
   "MRI",
   "CT scan",
@@ -25,27 +28,34 @@ const needsBodyPart = (service: string) =>
   service !== "Lab test" && service !== "Health screening";
 
 function Picker({
+  name,
   label,
   placeholder,
   value,
   options,
   onChange,
   disabled = false,
+  invalid = false,
 }: {
+  name: string;
   label: string;
   placeholder: string;
   value: string;
   options: string[];
   onChange: (value: string) => void;
   disabled?: boolean;
+  invalid?: boolean;
 }) {
   return (
     <label className={`pick hero-picker${disabled ? " off" : ""}`}>
       <span className="pt">
         <span className="lbl">{label}</span>
         <select
+          name={name}
           value={value}
           disabled={disabled}
+          required={!disabled}
+          aria-invalid={invalid || undefined}
           onChange={(event) => onChange(event.target.value)}
           className={`val${value ? "" : " ph"}`}
         >
@@ -70,6 +80,28 @@ export function ServiceFinder() {
   const [bodyPart, setBodyPart] = useState("");
   const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const missingField = !service
+    ? "service"
+    : needsBodyPart(service) && !bodyPart
+      ? "bodyPart"
+      : !location.trim()
+        ? "location"
+        : null;
+  const errors = {
+    service: "Choose a service type to continue.",
+    bodyPart: "Choose a body part to continue.",
+    location: "Enter a city or preferred area to continue.",
+  };
+  const validationMessage = submitted && missingField ? errors[missingField] : "";
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    if (tab !== "find" || missingField) {
+      event.preventDefault();
+      if (tab === "find") setSubmitted(true);
+    }
+  }
 
   function selectService(value: string) {
     setService(value);
@@ -99,7 +131,7 @@ export function ServiceFinder() {
     }
     navigator.geolocation.getCurrentPosition(
       () => {
-        setLocation("My current location");
+        setLocation(currentLocationLabel);
         setStatus("");
       },
       () =>
@@ -113,6 +145,8 @@ export function ServiceFinder() {
   return (
     <form
       action={searchUrl}
+      onSubmit={submitSearch}
+      noValidate
       className="finder in"
       style={{ "--d": "850ms" } as CSSProperties}
       id="search"
@@ -148,15 +182,18 @@ export function ServiceFinder() {
           <div className="fields">
             <div className="sug-wrap">
               <Picker
+                name="service"
                 label="Service type"
                 placeholder="Choose a service"
                 value={service}
                 options={services}
                 onChange={selectService}
+                invalid={submitted && missingField === "service"}
               />
             </div>
             <div className="sug-wrap">
               <Picker
+                name="body"
                 label="Body part"
                 placeholder={
                   needsBodyPart(service) ? "Choose a body part" : "Not needed"
@@ -165,6 +202,7 @@ export function ServiceFinder() {
                 options={bodyParts}
                 onChange={setBodyPart}
                 disabled={!needsBodyPart(service)}
+                invalid={submitted && missingField === "bodyPart"}
               />
             </div>
             <div className="locrow">
@@ -188,7 +226,10 @@ export function ServiceFinder() {
                     type="text"
                     placeholder="City or preferred area"
                     autoComplete="off"
+                    name={location === currentLocationLabel ? undefined : "location"}
                     value={location}
+                    required
+                    aria-invalid={(submitted && missingField === "location") || undefined}
                     onChange={(event) => setLocation(event.target.value)}
                   />
                 </label>
@@ -246,7 +287,7 @@ export function ServiceFinder() {
             <div className="acts">
               <a
                 className="rq-btn rq-btn--primary"
-                href="#faq"
+                href="/help-centre/"
                 style={{ boxShadow: "none" }}
               >
                 Get Help
@@ -257,8 +298,8 @@ export function ServiceFinder() {
             </div>
           </div>
         )}
-        <p className="status" role="status">
-          {status}
+        <p className={validationMessage ? "status finder-error" : "status"} role="status">
+          {tab === "find" ? validationMessage || status : ""}
         </p>
       </div>
       <div className="pop">
@@ -270,7 +311,7 @@ export function ServiceFinder() {
         ))}
       </div>
       <p style={{ fontSize: 14, margin: "8px 0 0" }}>
-        Search opens in ResQ. Choose your filters there.
+        Search opens matching results in ResQ.
       </p>
     </form>
   );
