@@ -16,6 +16,12 @@ const RAW_APP_URL = (import.meta.env.VITE_CLIENT_APP_URL || 'https://resq-client
 const CLIENT_APP_URL = /^https?:\/\//i.test(RAW_APP_URL)
   ? RAW_APP_URL
   : 'https://resq-client.vercel.app';
+const RAW_PROVIDER_APP_URL = (
+  import.meta.env.VITE_PROVIDER_APP_URL || 'https://www.resqhealth.africa'
+).replace(/\/+$/, '');
+const PROVIDER_APP_URL = /^https?:\/\//i.test(RAW_PROVIDER_APP_URL)
+  ? RAW_PROVIDER_APP_URL
+  : 'https://www.resqhealth.africa';
 
 type ClientPortalRole = 'patient' | 'provider';
 type Screen = 'entry' | 'email' | 'code' | 'password' | 'forgot' | 'newpass' | 'setup' | 'notice';
@@ -89,6 +95,7 @@ export function startClientAuth(
   const backendRole = isProvider ? 'DiagnosticProvider' : 'Patient';
   const targetRole = isProvider ? 'provider' : 'patient';
   const targetPath = isProvider ? '/sign-in/provider' : '/sign-in';
+  const portalAppUrl = isProvider ? PROVIDER_APP_URL : CLIENT_APP_URL;
   const photo = isProvider ? '/assets/img/lab.jpg' : '/assets/img/mri-patient.jpg';
 
   let disposed = false;
@@ -188,7 +195,10 @@ export function startClientAuth(
     try {
       const { ok, data } = await apiPost<{ data?: { code?: string }; code?: string }>(
         '/v1/auth/handoff/create',
-        { target_role: targetRole },
+        {
+          target_role: targetRole,
+          ...(isProvider ? { redirect_to: '/provider/dashboard' } : {}),
+        },
         token
       );
       const handoffCode = data?.data?.code || data?.code;
@@ -201,7 +211,7 @@ export function startClientAuth(
         });
         return;
       }
-      window.location.assign(`${CLIENT_APP_URL}${targetPath}?handoff=${encodeURIComponent(handoffCode)}`);
+      window.location.assign(`${portalAppUrl}${targetPath}?handoff=${encodeURIComponent(handoffCode)}`);
     } catch {
       go('notice', {
         notice: {
@@ -884,7 +894,7 @@ export function startClientAuth(
       goEmail: () => go('email'),
       goGoogle: () => {
         setState({ busy: 'google' });
-        window.location.assign(`${CLIENT_APP_URL}${targetPath}?auth=google`);
+        window.location.assign(`${portalAppUrl}${targetPath}?auth=google`);
       },
       goPassword: () => go('password'),
       goForgot: () => go('forgot'),
