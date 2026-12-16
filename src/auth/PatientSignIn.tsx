@@ -1,3 +1,4 @@
+import { SignInBack } from './SignInBack';
 import type { AuthView } from './view';
 
 export function PatientSignIn({ view }: { view: AuthView }) {
@@ -9,7 +10,9 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     <header className="top"><a className="logo"  aria-label="ResQ Health home" href="/"><img src="/assets/img/resq-logo.svg" alt="ResQ Health" /></a>
     </header>
     <main className="main">
-    <div className="wrap">{Boolean(view.hasBanner) && (<>
+    <div className="wrap">
+    <SignInBack view={view} />
+    {Boolean(view.hasBanner) && (<>
     <div className={`banner show ${view.bannerCls}`} role="alert">{view.banner}</div></>)}
     {Boolean(view.s_entry) && (<>
     <div>
@@ -39,14 +42,14 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     <div className="card"><form onSubmit={view.onEmail} noValidate>
     <div className={`field ${view.fc_email} `}><label htmlFor="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autoComplete="email" onInput={view.cl_email} />{Boolean(view.fc_email) && (<>
     <div className="err" role="alert">{view.er_email}</div></>)}</div>{Boolean(view.hasFix) && (<><p className="fixrow"><button type="button" className="linkbtn" onClick={view.useFix}>Use {view.fix}</button></p></>)}<button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idleEmail) && (<>Send code</>)}{Boolean(view.busyEmail) && (<><span className="spin" aria-hidden="true"></span>Sending code…</>)}</button></form>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goEntry}>Use my phone number instead</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_google) && (<>
     <div><h1 id="h-google" tabIndex={-1}>Continue with Google</h1><p className="lede">Enter the Google account you want to use with ResQ.</p>
     <div className="card"><form onSubmit={view.onGoogle} noValidate>
     <div className={`field ${view.fc_gm} `}><label htmlFor="gm">Google email address</label><input id="gm" name="gm" type="email" placeholder="you@gmail.com" autoComplete="email" onInput={view.cl_gm} />{Boolean(view.fc_gm) && (<>
     <div className="err" role="alert">{view.er_gm}</div></>)}</div><button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idleGoogle) && (<>Continue</>)}{Boolean(view.busyGoogle) && (<><span className="spin" aria-hidden="true"></span>Connecting…</>)}</button></form>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goEntry}>Back</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_addphone) && (<>
     <div><h1 id="h-addphone" tabIndex={-1}>Add your phone number</h1><p className="lede">We use it to keep your account safe and to send booking updates. We will send a code to confirm it.</p>
@@ -57,7 +60,7 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     </div><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="0801 234 5678" onInput={view.cl_phone} />
     </div>{Boolean(view.fc_phone) && (<>
     <div className="err" role="alert">{view.er_phone}</div></>)}</div><button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idlePhone) && (<>Send code</>)}{Boolean(view.busyPhone) && (<><span className="spin" aria-hidden="true"></span>Sending code…</>)}</button></form>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goEntry}>Back</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_code) && (<>
     <div><h1 id="h-code" tabIndex={-1}>Enter your code</h1><p className="lede">{view.codeLede}<strong>{view.dest}</strong>{view.codeTail}</p>
@@ -86,7 +89,7 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     {Boolean(view.showRemember) && (<><label className="check"><input type="checkbox" checked={view.remember} onChange={view.setRemember} /><span>Trust this device for 30 days<br /><span className="small">Leave this off on a shared phone or computer.</span></span></label></>)}
     <button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idleCode) && (<>Verify</>)}{Boolean(view.busyCode) && (<><span className="spin" aria-hidden="true"></span>Verifying…</>)}</button></form>
     <div className="resend">{Boolean(view.waiting) && (<><p className="small">{view.waitText}</p></>)}{Boolean(view.canResend) && (<><p><button type="button" className="linkbtn" onClick={view.onResend}>Send a new code</button></p></>)}{Boolean(view.noMore) && (<><p className="small">You have used all your resends. Use the last code we sent.</p></>)}</div><p className="links" style={{ marginTop: "18px" }}><button type="button" className="linkbtn" onClick={view.goBackup}>Use a backup code instead</button></p>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goEntry}>Cancel and start again</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_backup) && (<>
     <div><h1 id="h-backup" tabIndex={-1}>Use a backup code</h1><p className="lede">Enter one of the 8-digit codes you saved when you turned on 2-step verification. Each code works once.</p>
@@ -104,14 +107,14 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     <div className="rel"><input id="pw" name="pw" type={view.pwType} autoComplete="current-password" onInput={view.cl_pw} style={{ paddingRight: "76px" }} /><button type="button" className="eye" onClick={view.togglePw}>{view.pwLabel}</button>
     </div>{Boolean(view.fc_pw) && (<>
     <div className="err" role="alert">{view.er_pw}</div></>)}</div><button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idlePw) && (<>Sign in</>)}{Boolean(view.busyPw) && (<><span className="spin" aria-hidden="true"></span>Signing in…</>)}</button></form><p className="links" style={{ marginTop: "18px" }}><button type="button" className="linkbtn" onClick={view.goForgot}>Forgot your password?</button></p>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goEntry}>Use a code instead</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_forgot) && (<>
     <div><h1 id="h-forgot" tabIndex={-1}>Reset your password</h1><p className="lede">Enter the phone number or email on your account. We will send you a code.</p>
     <div className="card"><form onSubmit={view.onForgot} noValidate>
     <div className={`field ${view.fc_ident} `}><label htmlFor="ident">Phone number or email</label><input id="ident" name="ident" type="text" placeholder="0801 234 5678 or you@example.com" autoComplete="username" onInput={view.cl_ident} />{Boolean(view.fc_ident) && (<>
     <div className="err" role="alert">{view.er_ident}</div></>)}</div><button className="btn primary" type="submit" disabled={view.isBusy}>{Boolean(view.idleForgot) && (<>Send code</>)}{Boolean(view.busyForgot) && (<><span className="spin" aria-hidden="true"></span>Sending code…</>)}</button></form>
-    </div><p className="links"><button type="button" className="linkbtn" onClick={view.goPassword}>Back to sign in</button></p>
+    </div>
     </div></>)}
     {Boolean(view.s_newpass) && (<>
     <div><h1 id="h-newpass" tabIndex={-1}>Choose a new password</h1><p className="lede">You will be signed in as soon as you save it.</p>

@@ -2,7 +2,7 @@
 :root{
   --brand:#09202D;--brand-hover:#12384D;--aqua:#59EBE9;--sky:#E8F5FB;--page:#FCFBF8;--mist:#F3F5FA;
   --ink:#3E505C;--strong:#09202D;--muted:#566874;--line:#E3E6F0;--line-strong:#B9BDD3;--focus:#1C79D7;
-  --err:#B42318;--err-bg:#FEF3F2;--ok:#067647;--ok-bg:#ECFDF3;--warn-bg:#FFF8E6;--warn:#8A5A00;
+  --err:#B42318;--ok:#067647;--ok-bg:#ECFDF3;--warn-bg:#FFF8E6;--warn:#8A5A00;
   --r-input:12px;--r-card:24px;--r-panel:24px;
   --f-body:'Plus Jakarta Sans','Montserrat',system-ui,sans-serif;--f-display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
 }
@@ -35,7 +35,10 @@ input[readonly]{background:var(--mist);color:var(--muted)}
 .field.bad .err{display:block}
 .banner{border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px;display:none}
 .banner.show{display:block}
-.banner.err-b{background:var(--err-bg);color:var(--err)}
+.banner.err-b{padding:0;background:none;color:var(--err)}
+.sign-in-back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--brand);font:inherit;cursor:pointer}
+.sign-in-back:hover{color:var(--focus)}
+.sign-in-back:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .banner.info-b{background:var(--sky);color:var(--strong)}
 .phone{display:grid;grid-template-columns:132px 1fr;gap:8px}
 .phone select{padding-right:6px}
