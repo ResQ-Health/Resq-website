@@ -1,3 +1,4 @@
+import { clinicianSignInUrl } from "../auth/clinicianAppUrl";
 import { Fragment } from "react";
 import { rows, type MarketingView } from "./view";
 
@@ -18,7 +19,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
               appointment and available results, all through RefByResQ.
             </p>
             <div className="pv-cta-r">
-              <a className="rq-btn rq-btn--primary" href="/sign-in/clinician">
+              <a className="rq-btn rq-btn--primary" href={clinicianSignInUrl}>
                 Create a referral
               </a>
               <a
@@ -93,7 +94,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
                   <span className="pv-fb">Choose a centre</span>
                 </div>
               </div>
-              <p className="pv-samp">Sample data</p>
+              {/* <p className="pv-samp">Sample data</p> */}
             </div>
           </div>
         </div>
@@ -219,11 +220,11 @@ export function Clinicians({ view }: { view: MarketingView }) {
                           </div>
                         </div>
                       </div>
-                      <p className="pv-note">
+                      {/* <p className="pv-note">
                         The exact service, body part and contrast selection
                         travel with the referral. Nothing is swapped for a
                         different examination.
-                      </p>
+                      </p> */}
                     </div>
                   </>
                 )}
@@ -555,7 +556,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
             <h2 className="rq-h2">Every referral, clearer from the start.</h2>
             <p className="lead">
               Create, review and follow diagnostic referrals from one familiar
-              workspace. These are RefByResQ screens rebuilt with sample data.
+              workspace. {/* These are RefByResQ screens rebuilt with sample data. */}
             </p>
           </div>
           <div
@@ -669,10 +670,10 @@ export function Clinicians({ view }: { view: MarketingView }) {
                         </p>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Change the contrast to see it carried
                       through.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -730,9 +731,9 @@ export function Clinicians({ view }: { view: MarketingView }) {
                         </article>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Pick a time to see it update.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -857,7 +858,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
                         </div>
                       </div>
                     </div>
-                    <p className="pv-samp left">Sample data.</p>
+                    {/* <p className="pv-samp left">Sample data.</p> */}
                   </div>
                 </>
               )}
@@ -908,9 +909,9 @@ export function Clinicians({ view }: { view: MarketingView }) {
                         Showing {view.clShown} of 5 referrals
                       </p>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Use the filters to change the list.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -1103,7 +1104,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
               </div>
               <span className="pv-fb cl-wide">Select &amp; Book</span>
             </div>
-            <p className="pv-samp left">Sample data</p>
+            {/* <p className="pv-samp left">Sample data</p> */}
           </div>
         </div>
       </section>
@@ -1146,7 +1147,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
               </li>
             </ol>
             <div className="pv-cta-r">
-              <a className="rq-btn rq-btn--primary" href="/sign-in/clinician">
+              <a className="rq-btn rq-btn--primary" href={clinicianSignInUrl}>
                 Create a referral
               </a>
             </div>
@@ -1188,7 +1189,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
                 </div>
               </div>
             </div>
-            <p className="pv-samp left">Sample profile and sample data.</p>
+            {/* <p className="pv-samp left">Sample profile and sample data.</p> */}
           </div>
         </div>
       </section>
@@ -1259,7 +1260,7 @@ export function Clinicians({ view }: { view: MarketingView }) {
                 to your day.
               </p>
               <div className="pv-cta-r">
-                <a className="rq-btn rq-btn--primary" href="/sign-in/clinician">
+                <a className="rq-btn rq-btn--primary" href={clinicianSignInUrl}>
                   Create a referral
                 </a>
               </div>

@@ -1,7 +1,9 @@
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import services from "./services.json";
 
-const searchUrl = "https://resq-client.vercel.app/search";
+import { currentLocationLabel, marketplaceServices, searchUrl } from "./marketplaceSearch";
+import { fetchCatalogueProviders, findCatalogueCentres } from "./marketplaceCentres";
+
 type Service = (typeof services)[keyof typeof services];
 
 export function currentService() {
@@ -13,9 +15,25 @@ export function ServicePage({ service }: { service: Service }) {
   const [selectedExam, setSelectedExam] = useState("");
   const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const hasExams = service.exams.length > 0;
   const exam = service.exams.find((item) => item.key === selectedExam);
+  const marketplaceService = marketplaceServices[service.slug as keyof typeof marketplaceServices];
+  const isLabTest = service.slug === "lab-tests";
+  const examLabel = isLabTest ? "Sample type" : "Body part";
+  const examError = submitted && hasExams && !exam;
+  const locationError = submitted && !location.trim();
+  const validationMessage = examError
+    ? (isLabTest ? "Choose a sample type to continue." : "Choose a body part to continue.")
+    : locationError ? "Enter a city or preferred area to continue." : "";
   const examOpts = service.exams;
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    if ((hasExams && !exam) || !location.trim()) {
+      event.preventDefault();
+      setSubmitted(true);
+    }
+  }
   const exams = service.exams.map((item) => ({
     ...item,
     gx: "gx-" + item.gx,
@@ -41,28 +59,23 @@ export function ServicePage({ service }: { service: Service }) {
     service.short,
     exam?.label ?? (hasExams ? "All body parts" : "All"),
   ].join(" · ");
-  const noCards =
-    !!location.trim() && !/lagos|victoria|\bvi\b|ikoyi|lekki/i.test(location);
-  const titles = hasExams
-    ? [
-        ...new Set(
-          service.exams
-            .filter((item) => !exam || item.cat === exam.cat)
-            .map((item) => item.cat),
-        ),
-      ].slice(0, 3)
-    : [service.name];
-  const cards = noCards
-    ? []
-    : titles.map((title) => ({
-        title,
-        centre: "Phoebe Medical Center",
-        addr: "24 Adeola Odeku Street, VI, Lagos",
-      }));
-  const noCardsMsg =
-    "No centres to preview for " +
-    locLabel +
-    " yet. View all matching centres to search the full marketplace.";
+  const [providers, setProviders] = useState<Awaited<ReturnType<typeof fetchCatalogueProviders>>>();
+  const [providerError, setProviderError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchCatalogueProviders(controller.signal).then(setProviders).catch(() => {
+      if (!controller.signal.aborted) setProviderError(true);
+    });
+    return () => controller.abort();
+  }, []);
+
+  const filterLocation = location === currentLocationLabel ? "" : location.trim();
+  const cards = findCatalogueCentres(providers ?? [], service.slug, exam?.label ?? "", filterLocation).slice(0, 3);
+  const resultsUrl = new URL(searchUrl);
+  resultsUrl.searchParams.set("service", marketplaceService);
+  if (exam) resultsUrl.searchParams.set("body", exam.label);
+  if (filterLocation) resultsUrl.searchParams.set("location", filterLocation);
 
   function onSpExam(event: ChangeEvent<HTMLSelectElement>) {
     setSelectedExam(event.target.value);
@@ -83,7 +96,7 @@ export function ServicePage({ service }: { service: Service }) {
     }
     navigator.geolocation.getCurrentPosition(
       () => {
-        setLocation("My current location");
+        setLocation(currentLocationLabel);
         setStatus("");
       },
       () =>
@@ -119,8 +132,11 @@ export function ServicePage({ service }: { service: Service }) {
                 className="sp-sf"
                 id="sp-find"
                 action={searchUrl}
+                onSubmit={submitSearch}
                 noValidate
               >
+                <input type="hidden" name="service" value={marketplaceService} />
+                {exam && <input type="hidden" name="body" value={exam.label} />}
                 <p className="sp-sf-t">{service.findTitle}</p>
                 <div className="sp-sf-g">
                   {hasExams && (
@@ -141,9 +157,9 @@ export function ServicePage({ service }: { service: Service }) {
                         <path d="M20 20l-4.5-4.5" />
                       </svg>
                       <span className="pt">
-                        <span className="lbl">Body part</span>
-                        <select value={selectedExam} onChange={onSpExam}>
-                          <option value="">All body parts</option>
+                        <span className="lbl">{examLabel}</span>
+                        <select value={selectedExam} onChange={onSpExam} required aria-invalid={examError || undefined}>
+                          <option value="">Choose a {examLabel.toLowerCase()}</option>
                           {examOpts.map((o, index) => (
                             <option key={index} value={o.key}>
                               {o.label}
@@ -176,7 +192,10 @@ export function ServicePage({ service }: { service: Service }) {
                         placeholder="City or preferred area"
                         autoComplete="off"
                         enterKeyHint="search"
+                        name={location === currentLocationLabel ? undefined : "location"}
                         value={location}
+                        required
+                        aria-invalid={locationError || undefined}
                         onChange={onLoc}
                       />
                     </span>
@@ -212,11 +231,11 @@ export function ServicePage({ service }: { service: Service }) {
                     {service.findBtn}
                   </button>
                 </div>
-                <p className="status" role="status">
-                  {status}
+                <p className={validationMessage ? "status finder-error" : "status"} role="status">
+                  {validationMessage || status}
                 </p>
                 <p style={{ fontSize: "14px", margin: "8px 0 0" }}>
-                  Search opens in ResQ. Choose your filters there.
+                  Search opens matching results in ResQ.
                 </p>
               </form>
               <ul className="sp-facts">
@@ -551,28 +570,35 @@ export function ServicePage({ service }: { service: Service }) {
             </div>
           </div>
           <div className="sp-cen-g">
-            {cards.map((c, index) => (
-              <article key={index} className="sp-cen">
+            {cards.map((c) => {
+              const providerUrl = new URL("/search/provider/" + encodeURIComponent(c.providerId), searchUrl);
+              const bookingUrl = new URL(providerUrl);
+              bookingUrl.searchParams.set("serviceId", c.serviceId);
+              return (
+              <article key={c.providerId} className="sp-cen">
                 <h3>{c.title}</h3>
-                <a className="sp-cen-c" href={searchUrl}>
+                <a className="sp-cen-c" href={providerUrl.href}>
                   {c.centre}
                 </a>
-                <p className="sp-cen-a">{c.addr}</p>
+                <p className="sp-cen-a">{c.address}</p>
                 <div className="sp-cen-pr">
                   <a
                     className="rq-btn rq-btn--primary"
-                    href={searchUrl}
+                    href={bookingUrl.href}
                     style={{ boxShadow: "none" }}
                   >
                     Book now
                   </a>
                 </div>
               </article>
-            ))}
-            {noCards && <p className="sp-note">{noCardsMsg}</p>}
+            ); })}
+            {!cards.length && <p className="sp-note" role="status">
+              {providerError ? "We couldn?t load centres. You can still search the marketplace."
+                : providers ? "No centres match your selection." : "Loading centres?"}
+            </p>}
           </div>
           <div className="sp-cen-f">
-            <a className="rq-btn rq-btn--primary" href={searchUrl}>
+            <a className="rq-btn rq-btn--primary" href={resultsUrl.href}>
               {service.viewAll}
             </a>
           </div>
