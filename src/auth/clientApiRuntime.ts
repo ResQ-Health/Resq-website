@@ -1,4 +1,6 @@
 import type { ChangeEvent, FormEvent } from 'react';
+import { initializeApp } from 'firebase/app';
+import { browserPopupRedirectResolver, GoogleAuthProvider, initializeAuth, signInWithPopup } from 'firebase/auth';
 import type { AuthView } from './view';
 import {
   el,
@@ -22,6 +24,14 @@ const RAW_PROVIDER_APP_URL = (
 const PROVIDER_APP_URL = /^https?:\/\//i.test(RAW_PROVIDER_APP_URL)
   ? RAW_PROVIDER_APP_URL
   : 'https://www.resqhealth.africa';
+
+const googleConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY?.trim(),
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN?.trim(),
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID?.trim(),
+};
+
+let googleAuth: ReturnType<typeof initializeAuth> | undefined;
 
 type ClientPortalRole = 'patient' | 'provider';
 type Screen = 'entry' | 'email' | 'code' | 'password' | 'forgot' | 'newpass' | 'setup' | 'notice';
@@ -219,6 +229,47 @@ export function startClientAuth(
           message: 'Network error while connecting to ResQ. Please try again.',
         },
       });
+    }
+  }
+
+  async function continueWithGoogle() {
+    if (state.busy) return;
+    if (isProvider) {
+      window.location.assign(`${portalAppUrl}${targetPath}?auth=google`);
+      return;
+    }
+
+    if (!googleConfig.apiKey || !googleConfig.authDomain || !googleConfig.projectId) {
+      fail({}, 'Google sign-in is unavailable right now. Try signing in with your phone or email.');
+      return;
+    }
+
+    setState({ busy: 'google', banner: '', fix: '' });
+    try {
+      googleAuth ??= initializeAuth(initializeApp(googleConfig, 'website-google-sign-in'), {
+        popupRedirectResolver: browserPopupRedirectResolver,
+      });
+      const { user } = await signInWithPopup(googleAuth, new GoogleAuthProvider());
+      const { ok, data } = await apiPost('/v1/auth/oauth/login', {
+        provider: 'google',
+        idToken: await user.getIdToken(),
+      });
+      const token = data.data?.token;
+      if (disposed) return;
+      if (!ok || !token) {
+        fail({}, data.message || 'Google sign-in could not be completed. Please try again.');
+        return;
+      }
+      await redirectWithHandoff(token);
+    } catch (error) {
+      const code = (error as { code?: string } | null)?.code;
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        setState({ busy: '' });
+        return;
+      }
+      fail({}, code === 'auth/popup-blocked'
+        ? 'Allow pop-ups for this website and try Google sign-in again.'
+        : 'Google sign-in is unavailable right now. Try signing in with your phone or email.');
     }
   }
 
@@ -892,10 +943,7 @@ export function startClientAuth(
         go('entry', { flow: null, notice: null });
       },
       goEmail: () => go('email'),
-      goGoogle: () => {
-        setState({ busy: 'google' });
-        window.location.assign(`${portalAppUrl}${targetPath}?auth=google`);
-      },
+      goGoogle: continueWithGoogle,
       goPassword: () => go('password'),
       goForgot: () => go('forgot'),
       goBackup: () => {},

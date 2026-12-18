@@ -148,7 +148,7 @@ export function Providers({ view }: { view: MarketingView }) {
                   </li>
                 </ul>
               </div>
-              <p className="pv-samp">Sample data</p>
+              {/* <p className="pv-samp">Sample data</p> */}
             </div>
           </div>
         </div>
@@ -299,7 +299,7 @@ export function Providers({ view }: { view: MarketingView }) {
                   <span className="st st-new">New</span>
                 </li>
               </ul>
-              <p className="pv-samp in">Sample data</p>
+              {/* <p className="pv-samp in">Sample data</p> */}
             </div>
           </div>
         </div>
@@ -821,9 +821,9 @@ export function Providers({ view }: { view: MarketingView }) {
                         </ul>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Switch a day on or off to see it change.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -943,9 +943,9 @@ export function Providers({ view }: { view: MarketingView }) {
                         </div>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Days you close are not offered.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -1009,9 +1009,9 @@ export function Providers({ view }: { view: MarketingView }) {
                         </ul>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data. Bank details are never shown on this page.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}
@@ -1112,9 +1112,9 @@ export function Providers({ view }: { view: MarketingView }) {
                         </ul>
                       </div>
                     </div>
-                    <p className="pv-samp left">
+                    {/* <p className="pv-samp left">
                       Sample data and relative bars, not real figures.
-                    </p>
+                    </p> */}
                   </div>
                 </>
               )}

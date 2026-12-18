@@ -23,7 +23,8 @@
   outline-offset: 2px;
 }
 
-.finder .finder-error {
+.finder .finder-error,
+.sp-sf .finder-error {
   margin-top: 6px;
   color: #b42318;
   font-size: 13px;

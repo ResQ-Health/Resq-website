@@ -1,9 +1,6 @@
 import { Fragment, useEffect, useState, type CSSProperties, type FormEvent } from "react";
 
-const clientOrigin = import.meta.env.VITE_RESQ_CLIENT_URL?.trim()
-  || (import.meta.env.DEV ? "http://localhost:5174" : "https://resq-client.vercel.app");
-const searchUrl = new URL("/search", clientOrigin).href;
-const currentLocationLabel = "My current location";
+import { currentLocationLabel, marketplaceServices, searchUrl, serviceSearchUrl } from "./marketplaceSearch";
 const services = [
   "MRI",
   "CT scan",
@@ -304,8 +301,14 @@ export function ServiceFinder() {
       </div>
       <div className="pop">
         Popular{" "}
-        {["MRI", "CT Scan", "Ultrasound", "X-ray", "Lab Tests"].map((label) => (
-          <a className="rq-pill" href="#services" key={label}>
+        {[
+          ["MRI", marketplaceServices.mri],
+          ["CT Scan", marketplaceServices["ct-scan"]],
+          ["Ultrasound", marketplaceServices.ultrasound],
+          ["X-ray", marketplaceServices["x-ray"]],
+          ["Lab Tests", marketplaceServices["lab-tests"]],
+        ].map(([label, service]) => (
+          <a className="rq-pill" href={serviceSearchUrl(service)} key={label}>
             {label}
           </a>
         ))}

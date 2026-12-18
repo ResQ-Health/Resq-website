@@ -1,3 +1,4 @@
+import { CLINICIAN_APP_URL } from './clinicianAppUrl';
 import type { ChangeEvent, FormEvent } from 'react';
 import type { AuthView } from './view';
 import {
@@ -16,11 +17,6 @@ const API_BASE = (
   import.meta.env.VITE_API_BASE_URL ||
   '/api/clinician'
 ).replace(/\/+$/, '');
-const RAW_APP_URL = (import.meta.env.VITE_CLINICIAN_APP_URL || 'https://ref.resqhealth.africa').replace(/\/+$/, '');
-const CLINICIAN_APP_URL = /^https?:\/\//i.test(RAW_APP_URL)
-  ? RAW_APP_URL
-  : 'https://ref.resqhealth.africa';
-
 type Screen =
   | 'entry'
   | 'email'
@@ -765,7 +761,7 @@ export function startClinicianAuth(onRender: (view: AuthView) => void): () => vo
     if (n.kind === 'forbidden') {
       return {
         title: 'Clinician portal only',
-        body: n.message || 'This sign-in page is exclusively for Clinicians.',
+        body: 'Access denied. This portal is exclusively for Clinicians.',
         p: 'Back to start',
         pa: () => go('entry', { flow: null, notice: null }),
         pd: false,

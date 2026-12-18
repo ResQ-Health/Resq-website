@@ -140,7 +140,7 @@ export function HelpCentre({ view }: { view: MarketingView }) {
                 <small>+234 706 839 3906</small>
               </span>
             </a>
-            <a className="hc-card" href="#search" onClick={view.navHelp}>
+            <a className="hc-card" href="https://wa.me/2347068393906?text=Hello%2C%20I%20would%20like%20to%20book%20a%20diagnostic%20scan%20with%20ResQ." target="_blank" rel="noopener noreferrer">
               <span className="hc-ti" style={{ background: "#E8F5FB" }}>
                 <svg
                   viewBox="0 0 48 48"

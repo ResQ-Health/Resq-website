@@ -181,7 +181,7 @@ export function ProviderSignIn({ view }: { view: AuthView }) {
     <div className="ax-upd ax-u1"><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
     <div><b>We guide each step</b><span>Start with your details</span>
     </div>
-    </div><figcaption className="ax-cap">Illustrative composition, not live data.</figcaption></figure>
+    </div></figure>
     <ul className="ax-pts">
     <li><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a3 3 0 006 0 3 3 0 006 0 3 3 0 004 0v11H4z"/></svg></span><b>Create your facility profile</b><span>Tell patients who you are and where to find you.</span>
     </li>
@@ -221,7 +221,7 @@ export function ProviderSignIn({ view }: { view: AuthView }) {
     <div className="ax-upd ax-u2 ax-bl2"><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
     <div><b>Payment received</b><span>Booking confirmed</span>
     </div>
-    </div><figcaption className="ax-cap">Illustrative composition, not live data.</figcaption></figure>
+    </div></figure>
     <ul className="ax-pts">
     <li><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Be discoverable</b><span>Reach patients who are searching for scans.</span>
     </li>

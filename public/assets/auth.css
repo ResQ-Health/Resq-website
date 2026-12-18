@@ -37,7 +37,7 @@ input[readonly]{background:var(--mist);color:var(--muted)}
 .banner.show{display:block}
 .banner.err-b{padding:0;background:none;color:var(--err)}
 .sign-in-back{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--brand);font:inherit;cursor:pointer}
-.sign-in-back:hover{color:var(--focus)}
+.sign-in-back:hover{color:var(--brand)}
 .sign-in-back:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
 .banner.info-b{background:var(--sky);color:var(--strong)}
 .phone{display:grid;grid-template-columns:132px 1fr;gap:8px}

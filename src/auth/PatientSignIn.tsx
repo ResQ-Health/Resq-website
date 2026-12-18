@@ -206,7 +206,7 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     <div className="ax-upd ax-u1"><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
     <div><b>Appointment confirmed</b><span>Thu, 10:30</span>
     </div><time>Just now</time>
-    </div><figcaption className="ax-cap">Illustrative composition, not live data.</figcaption></figure>
+    </div></figure>
     <ul className="ax-pts">
     <li><span className="ax-tl "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><b>Find scans</b><span>Find the right scan near you, without the runaround.</span>
     </li>
