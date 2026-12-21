@@ -1,3 +1,4 @@
+import { clinicianSignInUrl } from "./clinicianAppUrl";
 import { SignInBack } from './SignInBack';
 import type { AuthView } from './view';
 
@@ -171,7 +172,7 @@ export function PatientSignIn({ view }: { view: AuthView }) {
     </div></>)}
     </div>
     </main>
-    <footer className="foot"><a href="/help-centre">Help</a><a href="/sign-in/clinician">Doctor sign in</a>
+    <footer className="foot"><a href="/help-centre">Help</a><a href={clinicianSignInUrl}>Doctor sign in</a>
     </footer>
     </div>
     <aside className="ax ax-pt" aria-label="About ResQ for patients">
