@@ -48,10 +48,11 @@ interface FlowState {
 }
 
 interface NoticeState {
-  kind: 'locked' | 'pwlocked' | 'resends' | 'regexpired' | 'forbidden' | 'generic';
+  kind: 'locked' | 'pwlocked' | 'resends' | 'regexpired' | 'forbidden' | 'handoff' | 'generic';
   until?: number;
   repeat?: boolean;
   message?: string;
+  url?: string;
 }
 
 interface RuntimeState {
@@ -112,6 +113,9 @@ export function startClientAuth(
   let pending = false;
   let lastScreen: Screen | null = null;
   let booted = false;
+  let submittingCode = false;
+  let handingOff = false;
+  let handoffTimer: number | null = null;
 
   let state: RuntimeState = {
     screen: 'entry',
@@ -202,6 +206,8 @@ export function startClientAuth(
   }
 
   async function redirectWithHandoff(token: string) {
+    if (handingOff) return;
+    handingOff = true;
     try {
       const { ok, data } = await apiPost<{ data?: { code?: string }; code?: string }>(
         '/v1/auth/handoff/create',
@@ -213,6 +219,7 @@ export function startClientAuth(
       );
       const handoffCode = data?.data?.code || data?.code;
       if (!ok || !handoffCode) {
+        handingOff = false;
         go('notice', {
           notice: {
             kind: 'generic',
@@ -221,8 +228,21 @@ export function startClientAuth(
         });
         return;
       }
-      window.location.assign(`${portalAppUrl}${targetPath}?handoff=${encodeURIComponent(handoffCode)}`);
+      const dest = `${portalAppUrl}${targetPath}?handoff=${encodeURIComponent(handoffCode)}`;
+      if (handoffTimer !== null) window.clearTimeout(handoffTimer);
+      handoffTimer = window.setTimeout(() => {
+        if (disposed) return;
+        handingOff = false;
+        go('notice', {
+          notice: {
+            kind: 'handoff',
+            url: dest,
+          },
+        });
+      }, 2500);
+      window.location.assign(dest);
     } catch {
+      handingOff = false;
       go('notice', {
         notice: {
           kind: 'generic',
@@ -338,7 +358,7 @@ export function startClientAuth(
 
   async function onCode(e: FormEvent) {
     e.preventDefault();
-    if (state.busy) return;
+    if (state.busy || submittingCode || handingOff) return;
     const flow = state.flow;
     if (!flow) {
       go('entry');
@@ -349,6 +369,7 @@ export function startClientAuth(
     if (!raw) return fail({ code: 'Enter the 6-digit code.' });
     if (raw.length !== 6) return fail({ code: 'The code has 6 digits. Check it and try again.' });
 
+    submittingCode = true;
     setState({ busy: 'code' });
     try {
       const { status, ok, data } = await apiPost<{
@@ -414,6 +435,8 @@ export function startClientAuth(
       fail({ code: 'Verification succeeded, but no session token was returned.' });
     } catch {
       fail({ code: 'Unable to reach the server. Please try again.' });
+    } finally {
+      submittingCode = false;
     }
   }
 
@@ -791,6 +814,21 @@ export function startClientAuth(
         sa: () => {},
       };
     }
+    if (n.kind === 'handoff' && n.url) {
+      return {
+        title: 'Sign-in confirmed',
+        body: isProvider
+          ? 'Continue to your Provider dashboard to finish signing in.'
+          : 'Continue to your ResQ patient portal to finish signing in.',
+        p: 'Continue to ResQ',
+        pa: () => {
+          if (n.url) window.location.assign(n.url);
+        },
+        pd: false,
+        s: 'Back to start',
+        sa: () => go('entry', { flow: null, notice: null }),
+      };
+    }
     return {
       title: 'Something went wrong',
       body: n.message || 'Please go back and try again.',
@@ -1029,5 +1067,6 @@ export function startClientAuth(
   return () => {
     disposed = true;
     window.clearInterval(timer);
+    if (handoffTimer !== null) window.clearTimeout(handoffTimer);
   };
 }
