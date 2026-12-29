@@ -1,6 +1,7 @@
+import { useFinderLocation } from "./useFinderLocation";
 import { Fragment, useEffect, useState, type CSSProperties, type FormEvent } from "react";
 
-import { currentLocationLabel, marketplaceServices, searchUrl, serviceSearchUrl } from "./marketplaceSearch";
+import { marketplaceServices, searchUrl, serviceSearchUrl } from "./marketplaceSearch";
 const services = [
   "MRI",
   "CT scan",
@@ -75,8 +76,8 @@ export function ServiceFinder() {
   );
   const [service, setService] = useState("");
   const [bodyPart, setBodyPart] = useState("");
-  const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
+  const { location, setLocation, locate } = useFinderLocation(setStatus);
   const [submitted, setSubmitted] = useState(false);
 
   const missingField = !service
@@ -118,26 +119,6 @@ export function ServiceFinder() {
     return () =>
       document.removeEventListener("resq:finder-selection", onHandoffSelection);
   }, []);
-
-  function useLocation() {
-    if (!navigator.geolocation) {
-      setStatus(
-        "Location isn't available on this device. Type a city or area instead.",
-      );
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      () => {
-        setLocation(currentLocationLabel);
-        setStatus("");
-      },
-      () =>
-        setStatus(
-          "We couldn't get your location. Type a city or area instead.",
-        ),
-      { timeout: 8000 },
-    );
-  }
 
   return (
     <form
@@ -223,7 +204,7 @@ export function ServiceFinder() {
                     type="text"
                     placeholder="City or preferred area"
                     autoComplete="off"
-                    name={location === currentLocationLabel ? undefined : "location"}
+                    name="location"
                     value={location}
                     required
                     aria-invalid={(submitted && missingField === "location") || undefined}
@@ -234,7 +215,7 @@ export function ServiceFinder() {
                   type="button"
                   className="loc-btn"
                   aria-label="Use my location"
-                  onClick={useLocation}
+                  onClick={locate}
                 >
                   <svg
                     className="rq-ic"

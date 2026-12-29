@@ -1,7 +1,8 @@
+import { useFinderLocation } from "./useFinderLocation";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import services from "./services.json";
 
-import { currentLocationLabel, marketplaceServices, searchUrl } from "./marketplaceSearch";
+import { marketplaceServices, searchUrl } from "./marketplaceSearch";
 import { fetchCatalogueProviders, findCatalogueCentres } from "./marketplaceCentres";
 
 type Service = (typeof services)[keyof typeof services];
@@ -13,8 +14,8 @@ export function currentService() {
 
 export function ServicePage({ service }: { service: Service }) {
   const [selectedExam, setSelectedExam] = useState("");
-  const [location, setLocation] = useState("");
   const [status, setStatus] = useState("");
+  const { location, setLocation, locate } = useFinderLocation(setStatus);
   const [submitted, setSubmitted] = useState(false);
   const hasExams = service.exams.length > 0;
   const exam = service.exams.find((item) => item.key === selectedExam);
@@ -70,7 +71,7 @@ export function ServicePage({ service }: { service: Service }) {
     return () => controller.abort();
   }, []);
 
-  const filterLocation = location === currentLocationLabel ? "" : location.trim();
+  const filterLocation = location.trim();
   const cards = findCatalogueCentres(providers ?? [], service.slug, exam?.label ?? "", filterLocation).slice(0, 3);
   const resultsUrl = new URL(searchUrl);
   resultsUrl.searchParams.set("service", marketplaceService);
@@ -85,26 +86,6 @@ export function ServicePage({ service }: { service: Service }) {
   function onLoc(event: ChangeEvent<HTMLInputElement>) {
     setLocation(event.target.value);
     setStatus("");
-  }
-
-  function useLocation() {
-    if (!navigator.geolocation) {
-      setStatus(
-        "Location isn't available on this device. Type a city or area instead.",
-      );
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      () => {
-        setLocation(currentLocationLabel);
-        setStatus("");
-      },
-      () =>
-        setStatus(
-          "We couldn't get your location. Type a city or area instead.",
-        ),
-      { timeout: 8000 },
-    );
   }
 
   function focusLoc() {
@@ -192,7 +173,7 @@ export function ServicePage({ service }: { service: Service }) {
                         placeholder="City or preferred area"
                         autoComplete="off"
                         enterKeyHint="search"
-                        name={location === currentLocationLabel ? undefined : "location"}
+                        name="location"
                         value={location}
                         required
                         aria-invalid={locationError || undefined}
@@ -203,7 +184,7 @@ export function ServicePage({ service }: { service: Service }) {
                       type="button"
                       className="loc-btn"
                       aria-label="Use my location"
-                      onClick={useLocation}
+                      onClick={locate}
                     >
                       <svg
                         className="rq-ic"

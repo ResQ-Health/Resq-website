@@ -2,7 +2,6 @@ const clientOrigin = import.meta.env.VITE_RESQ_CLIENT_URL?.trim()
   || (import.meta.env.DEV ? "http://localhost:5174" : "https://resq-client.vercel.app");
 
 export const searchUrl = new URL("/search", clientOrigin).href;
-export const currentLocationLabel = "My current location";
 
 export const marketplaceServices = {
   mri: "MRI",
