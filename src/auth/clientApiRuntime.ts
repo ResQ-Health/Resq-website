@@ -14,10 +14,10 @@ import {
 } from './authValidation';
 
 const API_BASE = (import.meta.env.VITE_CLIENT_API_BASE_URL || '/api/client').replace(/\/+$/, '');
-const RAW_APP_URL = (import.meta.env.VITE_CLIENT_APP_URL || 'https://resq-client.vercel.app').replace(/\/+$/, '');
+const RAW_APP_URL = (import.meta.env.VITE_CLIENT_APP_URL || 'https://resq-patient.vercel.app').replace(/\/+$/, '');
 const CLIENT_APP_URL = /^https?:\/\//i.test(RAW_APP_URL)
   ? RAW_APP_URL
-  : 'https://resq-client.vercel.app';
+  : 'https://resq-patient.vercel.app';
 const RAW_PROVIDER_APP_URL = (
   import.meta.env.VITE_PROVIDER_APP_URL || 'https://www.resqhealth.africa'
 ).replace(/\/+$/, '');
