@@ -1,3 +1,4 @@
+import { searchUrl } from "../marketplaceSearch";
 import { Fragment, type CSSProperties } from "react";
 import { rows, type MarketingView } from "./view";
 
@@ -1386,7 +1387,7 @@ export function Blog({ view }: { view: MarketingView }) {
               </a>
               <a
                 className="rq-btn rq-btn--primary"
-                href="https://resq-client.vercel.app/search"
+                href={searchUrl}
               >
                 Find a service
               </a>

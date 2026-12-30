@@ -39,7 +39,7 @@
     },
     {
       "source": "/marketplace",
-      "destination": "https://resq-client.vercel.app/search",
+      "destination": "https://resq-patient.vercel.app/search",
       "permanent": false
     }
   ],

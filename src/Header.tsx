@@ -1,15 +1,14 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { searchUrl } from "./marketplaceSearch";
 import "./Header.css";
-
-const searchUrl = "https://resq-client.vercel.app/search";
 
 const scans = [
   ["MRI scans", "/services/mri", "Detailed images of organs and soft tissue"],
   ["CT scans", "/services/ct-scan", "Cross-sectional images using X-rays"],
   ["Ultrasound", "/services/ultrasound", "Imaging using sound waves"],
-  ["Echocardiograms", searchUrl, "Ultrasound images of the heart"],
-  ["Mammograms", searchUrl, "X-ray imaging of the breast"],
-  ["Prostate scans", searchUrl, "Imaging of the prostate gland"],
+  ["Echocardiograms", searchUrl + "?service=Ultrasound&body=Heart", "Ultrasound images of the heart"],
+  ["Mammograms", searchUrl + "?service=Mammogram", "X-ray imaging of the breast"],
+  ["Prostate scans", searchUrl + "?q=prostate", "Imaging of the prostate gland"],
 ];
 
 const tests = [

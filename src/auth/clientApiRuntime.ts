@@ -1,3 +1,4 @@
+import { patientAppUrl } from "../patientAppUrl";
 import type { ChangeEvent, FormEvent } from 'react';
 import { initializeApp } from 'firebase/app';
 import { browserPopupRedirectResolver, GoogleAuthProvider, initializeAuth, signInWithPopup } from 'firebase/auth';
@@ -14,10 +15,6 @@ import {
 } from './authValidation';
 
 const API_BASE = (import.meta.env.VITE_CLIENT_API_BASE_URL || '/api/client').replace(/\/+$/, '');
-const RAW_APP_URL = (import.meta.env.VITE_CLIENT_APP_URL || 'https://resq-patient.vercel.app').replace(/\/+$/, '');
-const CLIENT_APP_URL = /^https?:\/\//i.test(RAW_APP_URL)
-  ? RAW_APP_URL
-  : 'https://resq-patient.vercel.app';
 const RAW_PROVIDER_APP_URL = (
   import.meta.env.VITE_PROVIDER_APP_URL || 'https://www.resqhealth.africa'
 ).replace(/\/+$/, '');
@@ -106,7 +103,7 @@ export function startClientAuth(
   const backendRole = isProvider ? 'DiagnosticProvider' : 'Patient';
   const targetRole = isProvider ? 'provider' : 'patient';
   const targetPath = isProvider ? '/sign-in/provider' : '/sign-in';
-  const portalAppUrl = isProvider ? PROVIDER_APP_URL : CLIENT_APP_URL;
+  const portalAppUrl = isProvider ? PROVIDER_APP_URL : patientAppUrl;
   const photo = isProvider ? '/assets/img/lab.jpg' : '/assets/img/mri-patient.jpg';
 
   let disposed = false;
