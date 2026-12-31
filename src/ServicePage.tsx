@@ -552,8 +552,11 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
           <div className="sp-cen-g">
             {cards.map((c) => {
-              const providerUrl = new URL("/search/provider/" + encodeURIComponent(c.providerId), searchUrl);
-              const bookingUrl = new URL(providerUrl);
+              const id = encodeURIComponent(c.providerId);
+              const providerUrl = new URL("/centres/" + id, resultsUrl);
+              providerUrl.search = resultsUrl.search;
+              const bookingUrl = new URL("/book/" + id, providerUrl);
+              bookingUrl.search = providerUrl.search;
               bookingUrl.searchParams.set("serviceId", c.serviceId);
               return (
               <article key={c.providerId} className="sp-cen">

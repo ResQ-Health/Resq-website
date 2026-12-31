@@ -1,3 +1,4 @@
+import { searchUrl } from "./marketplaceSearch";
 import type { CSSProperties } from "react";
 
 function CareJourney() {
@@ -658,7 +659,7 @@ function BusinessAudience() {
               </p>
               <a
                 className="rq-btn rq-btn--primary"
-                href="https://resq-client.vercel.app/search"
+                href={searchUrl}
                 style={{ boxShadow: "none" }}
               >
                 Find a Service
@@ -702,7 +703,7 @@ function BusinessAudience() {
               </p>
               <a
                 className="rq-btn rq-btn--primary"
-                href="https://resq-client.vercel.app/search"
+                href={searchUrl}
                 style={{ boxShadow: "none" }}
               >
                 Book for a loved one
@@ -1112,7 +1113,7 @@ function SearchCallToAction() {
             <h2>Ready to find your service?</h2>
             <a
               className="rq-btn rq-btn--primary"
-              href="https://resq-client.vercel.app/search"
+              href={searchUrl}
             >
               Find a Service
             </a>
